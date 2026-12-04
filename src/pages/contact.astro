@@ -1,0 +1,37 @@
+---
+/** Contact (/contact/) */
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Button from '../components/Button.astro';
+import PageHero from '../components/PageHero.astro';
+import Contact from '../components/Contact.astro';
+import { seo } from '../data/seo';
+---
+<Base {...seo.contact}>
+  <PageHero
+    title="Contact NJB Training"
+    intro="Questions about training, scheduling or getting started? Reach out and we’ll get back to you shortly."
+    image="gymHero"
+  />
+
+  <section class="section section--surface">
+    <div class="container">
+      <Contact heading="Connect with a Personal Trainer in Mount Pleasant, SC" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band" data-reveal>
+        <div class="cta-band__grid">
+          <div class="cta-band__img"><Img name="contactHero" size="large" alt="Client in boxing gloves smiling beside a punching bag during a personal training session at Rug’d Training in Mount Pleasant, SC." sizes="(min-width: 900px) 520px, 100vw" /></div>
+          <div class="cta-band__body">
+            <h2>Your Stronger, Healthier Future Starts Here</h2>
+            <p>Schedule your free personal training consultation in Mount Pleasant, SC. Meet one-on-one with a certified personal trainer to discuss your goals, movement history, and the best plan to help you build strength, improve mobility, and stay consistent long term.</p>
+            <div class="actions"><Button href="/book-online/">Schedule Your Free Consultation</Button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

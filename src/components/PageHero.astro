@@ -1,0 +1,29 @@
+---
+/**
+ * Inner page hero: full-bleed photo that fades up into the header colour.
+ * In high-contrast mode the photo is hidden and the background is solid charcoal.
+ */
+import Img from './Img.astro';
+import Button from './Button.astro';
+import type { ImageKey } from '../data/images';
+
+interface Props {
+  title: string;
+  intro?: string;
+  image: ImageKey;
+  buttons?: { label: string; href: string; variant?: '' | 'light' | 'ghost' }[];
+}
+const { title, intro, image, buttons = [] } = Astro.props;
+---
+<section class="page-hero">
+  <Img name={image} size="full" alt="" class="page-hero__bg" sizes="100vw" eager />
+  <div class="container">
+    <h1>{title}</h1>
+    {intro && <p>{intro}</p>}
+    {buttons.length > 0 && (
+      <div class="actions">
+        {buttons.map((b) => <Button href={b.href} variant={b.variant}>{b.label}</Button>)}
+      </div>
+    )}
+  </div>
+</section>

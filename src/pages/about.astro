@@ -1,0 +1,88 @@
+---
+/** About (/about/) */
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import PageHero from '../components/PageHero.astro';
+import { seo } from '../data/seo';
+import type { IconName } from '../data/icons';
+
+const credentials: [IconName, string, string, string][] = [
+  ['shield', 'Certified Personal Trainer', 'ACTION, NCCA-accredited', 'https://actioncertification.org/'],
+  ['zap', 'TRX Training Pro', 'Level I and Level II', 'https://www.trxtraining.com/pages/education-category'],
+  ['clipboard', 'B.S. in Exercise Science', 'Union College, 2012', ''],
+  ['timer', '10+ Years Coaching', 'Clients of every age and level', ''],
+];
+
+const clients: [IconName, string][] = [
+  ['users', 'Collegiate and Professional Athletes'],
+  ['timer', 'Busy Professionals'],
+  ['heart', 'Stay‑at‑Home Parents'],
+  ['user-check', 'Active Retirees'],
+];
+---
+<Base {...seo.about}>
+  <PageHero
+    title="About Nick Baldwin"
+    intro="Certified personal trainer in Mount Pleasant, helping people feel better, move better and look better."
+    image="homepageHero"
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div data-reveal>
+        <div class="section-head section-head--left"><h2>Meet Your Trainer</h2></div>
+        <p>Nick Baldwin is an NCCA-accredited ACTION Certified Personal Trainer. He lives in Mount Pleasant, South Carolina with his wife Kenzie and their two dogs, Panda and Brody.</p>
+        <p>After earning a Bachelor of Science in Exercise Science from Union College in 2012, Nick moved to Charleston to serve one of the nation’s most dynamic and enthusiastic fitness markets.</p>
+        <p>Nick believes feeling better, moving better and looking better is achievable for everyone. For more than 10 years he has coached people from all walks of life, and he builds every program for the person in front of him.</p>
+        <p>Today he trains clients at Rug’d Training in Mount Pleasant, working with people across East Cooper and the greater Charleston area, including Daniel Island, Isle of Palms, Sullivan’s Island and Dewees Island.</p>
+      </div>
+      <div class="split__img split__img--tall" data-reveal>
+        <Img name="nickKenzieDogs" size="large" sizes="(min-width: 900px) 440px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head" data-reveal><h2>Credentials</h2></div>
+      <div class="grid grid--4">
+        {credentials.map(([icon, title, detail, url]) => (
+          <Card icon={icon} title={title} text={detail} class="card--center card--stack">
+            {url && <a class="text-link" href={url} target="_blank" rel="noopener">Learn more <Icon name="arrow-right" /></a>}
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Who Nick Works With</h2>
+        <p>Whatever your starting point, training is built around your goals, experience and schedule.</p>
+      </div>
+      <div class="grid grid--4">
+        {clients.map(([icon, title]) => <Card icon={icon} title={title} class="card--center card--stack card--short" />)}
+      </div>
+      <div class="actions actions--center"><Button href="/services/" variant="light">Explore Training Options</Button></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="cta-band" data-reveal>
+        <div class="cta-band__grid">
+          <div class="cta-band__img"><Img name="njb2" size="large" style="object-position: center 5%" sizes="(min-width: 900px) 520px, 100vw" /></div>
+          <div class="cta-band__body">
+            <h2>Train With Nick</h2>
+            <p>The first step is a free, no-pressure consultation to talk through your goals, your history and the right plan for you.</p>
+            <div class="actions"><Button href="/book-online/">Book a Free Consultation</Button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

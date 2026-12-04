@@ -1,0 +1,161 @@
+---
+import '../styles/main.css';
+import { getImage } from 'astro:assets';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import NavToggle from '../components/NavToggle.tsx';
+import ContrastToggle from '../components/ContrastToggle.tsx';
+import { business, nav, phoneHref, addressLines, mapsUrl } from '../data/business';
+import { images } from '../data/images';
+import { isProduction } from '../lib/env';
+import { schemaGraph } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: 'website' | 'article';
+  /** Hide the mobile "Book a Free Consultation" bar (the booking page has the calendar). */
+  hideMobileCta?: boolean;
+  /** The 404 page: no canonical link or JSON-LD, and never indexed. */
+  noCanonical?: boolean;
+}
+const { title, description, ogType = 'article', hideMobileCta = false, noCanonical = false } = Astro.props;
+
+const site = Astro.site!;
+const url = new URL(Astro.url.pathname, site);
+const ogImage = new URL('/og-image.jpg', site).href;
+const logo = await getImage({ src: images.logo.src, format: 'png' });
+const schema = schemaGraph({
+  site, url, title, description, ogImage,
+  logoUrl: new URL(logo.src, site).href,
+  logoWidth: images.logo.src.width,
+  logoHeight: images.logo.src.height,
+});
+
+const path = Astro.url.pathname;
+const navItems = nav.map(([label, href]) => ({ label, href, current: !href.includes('#') && href === path }));
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {/* Applied before anything renders, so there's no flash of the photo version. */}
+  <script is:inline>(function(){try{var p=localStorage.getItem('njb-contrast');var on=p?p==='high':window.matchMedia('(prefers-contrast: more)').matches;if(on)document.documentElement.setAttribute('data-contrast','high');}catch(e){}})();</script>
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  {isProduction && !noCanonical ? <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"> : <meta name="robots" content="noindex, nofollow">}
+  {!noCanonical && <link rel="canonical" href={url.href}>}
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content={ogType}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={url.href}>
+  <meta property="og:site_name" content={business.name}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="icon" href="/apple-touch-icon.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap">
+  {!noCanonical && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  {isProduction && (
+    <script is:inline define:vars={{ gtmId: business.gtmId }}>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer',gtmId);
+    </script>
+  )}
+</head>
+<body>
+{isProduction && (
+  <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${business.gtmId}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+)}
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__logo" href="/" aria-label="NJB Training home">
+      <Img name="logo" size="medium_large" alt="NJB Training" class="site-header__logo-img" eager />
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        {navItems.map((i) => (
+          <li class={i.current ? 'current-menu-item' : undefined}><a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>
+        ))}
+      </ul>
+      <div class="site-nav__actions">
+        <Button href="/book-online/">Book a Free Consultation</Button>
+      </div>
+    </nav>
+
+    <div class="site-header__quick">
+      <a class="icon-link" href={phoneHref} aria-label={`Call ${business.phone}`}><Icon name="phone" /></a>
+      <a class="icon-link icon-link--email" href={`mailto:${business.email}`} aria-label={`Email ${business.email}`}><Icon name="mail" /></a>
+      <NavToggle client:load />
+    </div>
+  </div>
+</header>
+
+<main id="main" class="site-main">
+  <slot />
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <a href="/" aria-label="NJB Training home">
+        <Img name="logo" size="medium_large" alt="NJB Training" class="site-footer__logo" />
+      </a>
+      <address>
+        <a href={mapsUrl} target="_blank" rel="noopener">{addressLines[0]}<br>{addressLines[1]}</a>
+      </address>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Footer">
+      <ul class="site-footer__list">
+        {navItems.map((i) => (
+          <li class={i.current ? 'current-menu-item' : undefined}><a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-footer__contact">
+      <a href={phoneHref}><Icon name="phone" /> {business.phone}</a>
+      <a href={`mailto:${business.email}`}><Icon name="mail" /> {business.email}</a>
+    </div>
+  </div>
+
+  <div class="container site-footer__legal">
+    <span>&copy; {year} NJB Training</span>
+    <div class="site-footer__legal-links">
+      <ContrastToggle client:idle />
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+{!hideMobileCta && (
+  <nav class="mobile-cta" aria-label="Quick booking">
+    <a class="mobile-cta__book" href="/book-online/">Book a Free Consultation</a>
+    <a class="mobile-cta__call" href={phoneHref} aria-label="Call NJB Training"><Icon name="phone" /></a>
+  </nav>
+)}
+
+<script>
+  import '../scripts/site.ts';
+</script>
+</body>
+</html>

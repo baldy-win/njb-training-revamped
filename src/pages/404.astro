@@ -1,0 +1,17 @@
+---
+/** Page not found */
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { seo } from '../data/seo';
+---
+<Base {...seo.notFound} noCanonical>
+  <PageHero
+    title="Page Not Found"
+    intro="The page you’re looking for doesn’t exist or has moved."
+    image="gymHero"
+    buttons={[
+      { label: 'Go to the Home Page', href: '/' },
+      { label: 'Book a Free Consultation', href: '/book-online/', variant: 'ghost' },
+    ]}
+  />
+</Base>

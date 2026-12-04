@@ -1,0 +1,6 @@
+---
+/** Link styled as a button. variant: '' (red), 'light', 'ghost'. */
+interface Props { href: string; variant?: '' | 'light' | 'ghost' }
+const { href, variant = '' } = Astro.props;
+---
+<a class:list={['btn', variant && `btn--${variant}`]} href={href}><slot /></a>

@@ -1,0 +1,42 @@
+---
+/**
+ * Responsive image from src/data/images.ts. Astro resizes it at build time and
+ * writes a srcset; the size presets match the WordPress ones the theme used.
+ */
+import { Image } from 'astro:assets';
+import { images, type ImageKey } from '../data/images';
+
+const presets = {
+  medium: [300, 600],
+  medium_large: [400, 768, 1200],
+  large: [480, 768, 1024, 1600],
+  // Capped at 1920: the 2400px hero originals come out larger as WebP than the JPEG.
+  full: [768, 1280, 1920],
+};
+
+interface Props {
+  name: ImageKey;
+  size?: keyof typeof presets;
+  alt?: string;
+  sizes?: string;
+  class?: string;
+  style?: string;
+  eager?: boolean;
+}
+const { name, size = 'large', alt, sizes, class: className, style, eager = false } = Astro.props;
+const img = images[name];
+const widths = presets[size].filter((w) => w <= img.src.width);
+if (!widths.length || (size !== 'full' && widths[widths.length - 1] < img.src.width)) widths.push(img.src.width);
+---
+<Image
+  src={img.src}
+  alt={alt ?? img.alt}
+  widths={widths}
+  sizes={sizes ?? `(max-width: ${widths[widths.length - 1]}px) 100vw, ${widths[widths.length - 1]}px`}
+  class={className}
+  style={style}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding="async"
+  quality={70}
+/>

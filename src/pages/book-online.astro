@@ -1,0 +1,73 @@
+---
+/** Book Online (/book-online/) */
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import PageHero from '../components/PageHero.astro';
+import { seo } from '../data/seo';
+import { business } from '../data/business';
+import type { IconName } from '../data/icons';
+
+const how: [IconName, string, string][] = [
+  ['calendar-check', 'Pick a Date and Time', 'Find a slot that fits your schedule using the calendar below.'],
+  ['pen', 'Fill in Your Info', 'Add your details so Nick knows who he’s chatting with.'],
+  ['check-circle', 'Confirm Your Booking', 'Review and confirm your appointment. You’ll get a confirmation email with all the details.'],
+];
+
+const after: [IconName, string, string][] = [
+  ['search', 'Needs Analysis', 'Complete a comprehensive needs analysis to understand and establish your baseline fitness level.'],
+  ['target', 'Goals Assessment', 'Discuss your fitness goals and needs so Nick can tailor the best plan for you.'],
+  ['route', 'Expert Guidance and Support', 'Nick will provide his expert recommendations on coaching and guidance to help you achieve your goals.'],
+];
+---
+<Base {...seo.bookOnline} hideMobileCta>
+  <PageHero
+    title="Book a Personal Training Session in Mount Pleasant, SC"
+    intro="Start with a free, no-pressure consultation. Pick a time below that works for you."
+    image="bookingHero"
+  />
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head" data-reveal><h2>How Booking Online Works</h2></div>
+      <div class="grid grid--3 steps">
+        {how.map(([icon, h, text]) => <Card icon={icon} title={h} text={text} class="step" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book" style="padding-top: 0; background: linear-gradient(180deg, var(--surface) 0 120px, #fff 120px)">
+    <div class="container container--narrow">
+      <div class="booking-frame">
+        <iframe src={business.bookingUrl} title="Book a free consultation with NJB Training" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head" data-reveal><h2>What to Expect After Booking</h2></div>
+      <div class="grid grid--3">
+        {after.map(([icon, h, text]) => <Card icon={icon} title={h} text={text} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div data-reveal>
+        <div class="section-head section-head--left"><h2>Serving Mount Pleasant and East Cooper</h2></div>
+        <p>Training takes place at Rug’d Training on Riviera Drive in Mount Pleasant, a short drive from Daniel Island, Isle of Palms, Sullivan’s Island and Dewees Island. Clients also come from across the greater Charleston area.</p>
+        <p>Wherever you’re starting from, your free needs analysis is the first step toward getting stronger and healthier, with a plan built around you.</p>
+        <div class="actions">
+          <Button href="/services/">Explore Our Services</Button>
+          <Button href="/about/" variant="light">Learn More About Nick</Button>
+        </div>
+      </div>
+      <div class="split__img split__img--tall" data-reveal>
+        <Img name="njb2" size="large" sizes="(min-width: 900px) 440px, 100vw" />
+      </div>
+    </div>
+  </section>
+</Base>

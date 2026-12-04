@@ -1,0 +1,29 @@
+---
+const faq: [string, string][] = [
+  ['Where do training sessions take place?',
+   'Sessions are held at Rug’d Training, 1985 Riviera Drive, Suite 101, Mount Pleasant, SC 29464.'],
+  ['How do I get started?',
+   'Book a free consultation online. You and Nick will talk through your goals, experience and schedule, and he’ll recommend the training option that fits.'],
+  ['What training options are available?',
+   'One-on-one personal training, partner training for two people, and small group training. All three use individualized programming.'],
+  ['I’m new to exercise. Is personal training right for me?',
+   'Yes. Programs are built around your current fitness level and progress safely over time, with hands-on coaching on technique in every session.'],
+  ['Do you train older adults?',
+   'Yes. Training for active adults and retirees focuses on strength, balance, mobility and joint health to support an independent, active lifestyle.'],
+  ['What areas do you serve?',
+   'Clients come from across East Cooper, including Mount Pleasant, Daniel Island, Isle of Palms, Sullivan’s Island and Dewees Island, and from the greater Charleston area.'],
+];
+---
+<section class="section" id="faq">
+  <div class="container container--narrow">
+    <div class="section-head" data-reveal><h2>Frequently Asked Questions</h2></div>
+    <div class="faq">
+      {faq.map(([q, a]) => (
+        <details data-reveal>
+          <summary><h3>{q}</h3></summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
