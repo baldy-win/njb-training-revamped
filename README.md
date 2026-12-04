@@ -1,7 +1,7 @@
 # NJB Training
 
-Static site for https://njbtraining.com, built with [Astro](https://astro.build)
-and React. It replaces the WordPress site in `NJB-Training`, with the same pages,
+Static site for https://njbtraining.com, built with [Astro](https://astro.build).
+It replaces the WordPress site in `NJB-Training`, with the same pages,
 URLs, text and styles.
 
 `npm run build` writes plain HTML, CSS, JS and images to `dist/`, one folder per
@@ -24,24 +24,23 @@ database.
 | --- | --- |
 | `src/pages/` | One file per URL: `index`, `services`, `about`, `book-online`, `contact`, `privacy-policy`, `404` |
 | `src/layouts/Base.astro` | `<head>` (SEO tags, JSON-LD, GTM), header, footer, mobile booking bar |
-| `src/components/` | `.astro` parts rendered at build time; `.tsx` React islands that run in the browser |
+| `src/components/` | `.astro` parts (hero, cards, FAQ, contact block, icons, images), rendered at build time |
 | `src/data/business.ts` | Phone, email, address, Google Place ID, booking URL, menu. Replaces the NJB Pro settings screen |
 | `src/data/seo.ts` | Page titles and meta descriptions |
 | `src/data/images.ts` | Photos and their alt text |
 | `src/lib/schema.ts` | LocalBusiness structured data, previously added through Yoast |
-| `src/scripts/site.ts` | Header-on-scroll and fade-in effects |
+| `src/scripts/site.ts` | All browser-side behaviour: mobile menu, header on scroll, fade-ins, high-contrast toggle |
 | `src/styles/main.css` | Site styles, carried over from the WordPress theme |
 | `public/` | Files copied as-is: favicon, share image, `robots.txt` |
 
 Images in `src/assets/images` are resized and converted to WebP at build time.
 
-## React
+## JavaScript
 
-Only the interactive pieces ship React to the browser: the mobile menu button
-(`NavToggle.tsx`) and the high-contrast toggle (`ContrastToggle.tsx`). Everything
-else is rendered to HTML at build time. To add another interactive piece, write a
-`.tsx` component and use it with a `client:` directive, such as
-`<Thing client:visible />`.
+Pages are plain HTML. The only script is `src/scripts/site.ts`, about 2 KB, which
+Astro inlines into each page. There's no front-end framework. If a future feature
+needs one, Astro can add React (`npx astro add react`) and ship it only to the
+components that use it.
 
 ## Production vs. previews
 

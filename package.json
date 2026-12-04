@@ -9,16 +9,11 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.7",
-    "astro": "^7.4.14",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
     "typescript": "^6.0.3"
   }
 }

@@ -4,8 +4,6 @@ import { getImage } from 'astro:assets';
 import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
 import Button from '../components/Button.astro';
-import NavToggle from '../components/NavToggle.tsx';
-import ContrastToggle from '../components/ContrastToggle.tsx';
 import { business, nav, phoneHref, addressLines, mapsUrl } from '../data/business';
 import { images } from '../data/images';
 import { isProduction } from '../lib/env';
@@ -104,7 +102,10 @@ const year = new Date().getFullYear();
     <div class="site-header__quick">
       <a class="icon-link" href={phoneHref} aria-label={`Call ${business.phone}`}><Icon name="phone" /></a>
       <a class="icon-link icon-link--email" href={`mailto:${business.email}`} aria-label={`Email ${business.email}`}><Icon name="mail" /></a>
-      <NavToggle client:load />
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <Icon name="menu" class="icon nav-toggle__open" />
+        <Icon name="close" class="icon nav-toggle__close" />
+      </button>
     </div>
   </div>
 </header>
@@ -141,7 +142,7 @@ const year = new Date().getFullYear();
   <div class="container site-footer__legal">
     <span>&copy; {year} NJB Training</span>
     <div class="site-footer__legal-links">
-      <ContrastToggle client:idle />
+      <button class="contrast-toggle" type="button" aria-pressed="false"><Icon name="contrast" /> High contrast</button>
       <a href="/privacy-policy/">Privacy Policy</a>
     </div>
   </div>
