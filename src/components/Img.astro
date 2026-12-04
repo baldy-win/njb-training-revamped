@@ -1,0 +1,55 @@
+---
+/**
+ * Responsive image from src/data/images.ts. Astro resizes it at build time and
+ * serves AVIF, with WebP for browsers that can't show AVIF.
+ *
+ * `size` picks a set of widths for the srcset; pass `widths` to set them
+ * exactly (logos, which show small). Widths larger than the original are dropped.
+ * `background` is for full-bleed photos under a dark overlay or text: they're
+ * compressed harder, since the detail doesn't show.
+ *
+ * Keep `sizes` close to the width the image is actually shown at, so the browser
+ * picks the smallest file that's sharp enough.
+ */
+import { Picture } from 'astro:assets';
+import { images, type ImageKey } from '../data/images';
+
+const presets = {
+  medium: [300, 600],
+  medium_large: [400, 600, 800],
+  large: [480, 768, 1024],
+  full: [640, 960, 1280, 1600, 1920],
+};
+
+interface Props {
+  name: ImageKey;
+  size?: keyof typeof presets;
+  widths?: number[];
+  alt?: string;
+  sizes?: string;
+  class?: string;
+  style?: string;
+  eager?: boolean;
+  background?: boolean;
+}
+const { name, size = 'large', widths: exact, alt, sizes, class: className, style, eager = false, background = false } = Astro.props;
+const img = images[name];
+let widths = (exact ?? presets[size]).filter((w) => w <= img.src.width);
+if (!widths.length) widths = [img.src.width];
+const largest = widths[widths.length - 1];
+---
+<Picture
+  src={img.src}
+  formats={['avif', 'webp']}
+  fallbackFormat="webp"
+  quality={background ? 40 : 50}
+  alt={alt ?? img.alt}
+  widths={widths}
+  sizes={sizes ?? `(max-width: ${largest}px) 100vw, ${largest}px`}
+  class={className}
+  style={style}
+  loading={eager ? 'eager' : 'lazy'}
+  // Backgrounds load early but don't jump ahead of the fonts and foreground images.
+  fetchpriority={eager && !background ? 'high' : undefined}
+  decoding="async"
+/>

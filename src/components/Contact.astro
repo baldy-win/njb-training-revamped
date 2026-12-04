@@ -1,0 +1,34 @@
+---
+/** Phone / email / booking list beside a map. */
+import Icon from './Icon.astro';
+import { business, phoneHref, addressLines, mapsUrl, mapEmbedUrl } from '../data/business';
+
+interface Props { heading?: string }
+const { heading } = Astro.props;
+---
+<div class="contact-grid">
+  <div>
+    {heading && <div class="section-head section-head--left"><h2>{heading}</h2></div>}
+    <ul class="contact-list">
+      <li><a class="contact-item" href={phoneHref}>
+        <span class="icon-badge"><Icon name="phone" /></span>
+        <span><strong>Phone</strong><span>{business.phone}</span></span>
+      </a></li>
+      <li><a class="contact-item" href={`mailto:${business.email}`}>
+        <span class="icon-badge"><Icon name="mail" /></span>
+        <span><strong>Email</strong><span>{business.email}</span></span>
+      </a></li>
+      <li><a class="contact-item" href="/book-online/">
+        <span class="icon-badge"><Icon name="calendar-check" /></span>
+        <span><strong>Book Online</strong><span>Book your free consultation</span></span>
+      </a></li>
+      <li><a class="contact-item" href={mapsUrl} target="_blank" rel="noopener">
+        <span class="icon-badge"><Icon name="map-pin" /></span>
+        <span><strong>Location</strong><span>{addressLines.join(', ')}</span></span>
+      </a></li>
+    </ul>
+  </div>
+  <div class="map">
+    <iframe src={mapEmbedUrl} title="Map to NJB Training at Rug’d Training, Mount Pleasant" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div>

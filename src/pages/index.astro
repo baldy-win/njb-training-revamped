@@ -1,0 +1,152 @@
+---
+/** Home page (/) */
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import { seo } from '../data/seo';
+import type { ImageKey } from '../data/images';
+import type { IconName } from '../data/icons';
+
+const options: { anchor: string; image: ImageKey; alt: string; title: string; text: string }[] = [
+  { anchor: 'one-on-one', image: 'service1', alt: 'Client performing a cable chest exercise during a one-on-one personal training session in Mount Pleasant, SC.',
+    title: 'One-on-One Training', text: 'Fully individualized coaching built around your goals, fitness level and schedule. Ideal whether you’re new to exercise or an experienced lifter.' },
+  { anchor: 'partner', image: 'service3', alt: 'Two clients training side by side on rowing machines in Mount Pleasant, SC.',
+    title: 'Partner Training', text: 'Train with a friend, spouse or family member. Shared sessions with programming adjusted for each of you, at a lower cost per person.' },
+  { anchor: 'small-group', image: 'bgHero', alt: 'Small group training class working with resistance bands at Rug’d Training in Mount Pleasant, SC.',
+    title: 'Small Group Training', text: 'Structured, high-energy workouts in a small group, so you get the motivation of training together without losing quality coaching.' },
+];
+
+const reviews: [string, string][] = [
+  ['Nick is a wonderful trainer. I feel so much better since I started with him a year and a few months ago. I have lost 55 lbs and about 10 pts(whatever it’s called) of body fat. He is very friendly and schedules are flexible. Try him!!!', 'M.B., Charleston, SC'],
+  ['Nick’s a great trainer. I’ve been working out with him for a while now. I’ve lost a lot of weight and he makes it fun. But most of all, he makes sure I am doing things the right way so I don’t injure myself.', 'J.B., Mt. Pleasant, SC'],
+  ['I have been training with Nick for over six years. … His expertise in strength, agility, and cardio training has kept this senior tennis addict on the court and in the game! He is simply the best!', 'J.W., Mt. Pleasant, SC'],
+];
+
+const partners: { image: ImageKey; url: string; name: string; class?: string }[] = [
+  { image: 'trx', url: 'https://www.trxtraining.com/', name: 'TRX' },
+  { image: 'keiser', url: 'https://www.keiser.com/', name: 'Keiser' },
+  { image: 'rugd', url: 'https://rugdtraining.com/', name: 'Rug’d Training', class: 'logo--round' },
+];
+
+const why: [IconName, string, string][] = [
+  ['sliders', 'Personalized Programming', 'Every program is built around your goals, movement patterns and lifestyle, and adapts as you progress.'],
+  ['user-check', 'Hands-On Coaching Every Session', 'A certified trainer corrects technique in real time and progresses you safely. No shortcuts, no trends.'],
+  ['calendar-check', 'Flexible Scheduling', 'Book sessions at times that work for you, with easy rescheduling when life gets busy.'],
+  ['chart', 'Progress You Can Measure', 'Regular assessments and feedback show how far you’ve come and keep you motivated.'],
+];
+---
+<Base {...seo.home} ogType="website">
+  <section class="hero" id="home">
+    <Img name="homepageHero" size="full" alt="" class="hero__bg" sizes="100vw" background eager />
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Nick Baldwin</p>
+        <h1>Personal Trainer in Mount Pleasant, SC</h1>
+        <p class="hero__lead">One-on-one, partner and small group training at Rug’d Training in Mount Pleasant. Nick Baldwin builds a plan around your goals, schedule and experience, then coaches every session so you get stronger, move better and stay consistent. Real results, not quick fixes.</p>
+        <div class="actions"><Button href="/book-online/">Book a Free Consultation</Button></div>
+        <ul class="trust">
+          <li><span class="stars" aria-hidden="true">★★★★★</span> 5-star rated on Google</li>
+          <li><Icon name="check" /> NCCA-accredited trainer</li>
+          <li><Icon name="check" /> 10+ years coaching</li>
+          <li><Icon name="check" /> Free consultation</li>
+        </ul>
+      </div>
+      <div class="hero__photo">
+        <Img name="nickHeadshot" size="large" sizes="(min-width: 900px) 460px, 78vw" eager />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" id="training">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Training Options</h2>
+        <p>Every option starts with a free consultation and a plan built for you.</p>
+      </div>
+      <div class="grid grid--3">
+        {options.map((o) => (
+          <a class="media-card media-card--link" href={`/services/#${o.anchor}`} data-reveal>
+            <div class="media-card__img"><Img name={o.image} size="medium_large" alt={o.alt} sizes="(min-width: 900px) 400px, 100vw" /></div>
+            <div class="media-card__body">
+              <h3>{o.title}</h3>
+              <p>{o.text}</p>
+              <span class="text-link">Learn more <Icon name="arrow-right" /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal><h2>Why NJB Training?</h2></div>
+      <div class="grid grid--4">
+        {why.map(([icon, title, text]) => <Card icon={icon} title={title} text={text} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark about" id="about">
+    <div class="container split">
+      <div data-reveal>
+        <div class="section-head section-head--left"><h2>Meet Nick</h2></div>
+        <p>Nick Baldwin is an NCCA-accredited ACTION Certified Personal Trainer with a B.S. in Exercise Science and more than 10 years of coaching experience. He lives in Mount Pleasant with his wife Kenzie and their two dogs, Panda and Brody.</p>
+        <p>He has coached collegiate and professional athletes, busy professionals, parents and retirees across East Cooper and the greater Charleston area, and he builds every program for the person in front of him.</p>
+        <div class="actions">
+          <Button href="/about/">More About Nick</Button>
+          <Button href="/book-online/" variant="ghost">Book a Free Consultation</Button>
+        </div>
+      </div>
+      <div class="split__img split__img--tall" data-reveal>
+        <Img name="nickKenzieDogs" size="large" sizes="(min-width: 900px) 440px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section reviews" id="reviews">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>What Clients Say</h2>
+        <p>Real progress from clients in Mount Pleasant and Charleston, in their own words.</p>
+      </div>
+      <div class="grid grid--3">
+        {reviews.map(([quote, who]) => (
+          <figure class="review" data-reveal>
+            <Icon name="quote" class="review__quote" />
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>{quote}</blockquote>
+            <figcaption>{who}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section partners">
+    <Img name="gymHero" size="full" alt="" class="partners__bg" sizes="100vw" background />
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Where and How We Train</h2>
+        <p>Sessions take place at Rug’d Training in Mount Pleasant, using equipment and methods from TRX and Keiser.</p>
+      </div>
+      <ul class="logos" data-reveal>
+        {partners.map((p) => (
+          <li class={p.class}><a href={p.url} target="_blank" rel="noopener"><Img name={p.image} widths={[120, 240, 360]} sizes="120px" alt={p.name} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Faq />
+
+  <section class="section section--surface" id="contact">
+    <div class="container">
+      <Contact heading="Contact NJB Training" />
+    </div>
+  </section>
+</Base>

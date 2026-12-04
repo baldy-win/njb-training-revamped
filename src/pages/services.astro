@@ -1,0 +1,110 @@
+---
+/** Services (/services/) */
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import PageHero from '../components/PageHero.astro';
+import { seo } from '../data/seo';
+import type { IconName } from '../data/icons';
+
+type Item = [IconName, string, string];
+
+const offerings: { id: string; title: string; cta: string; items: Item[] }[] = [
+  { id: 'one-on-one', title: 'One-on-One Personal Training', cta: 'Schedule a Free Personal Consultation', items: [
+    ['user-cog', 'Fully Customized Training Programs', 'One-on-one personal training offers individualized coaching based on current fitness level, goals, and lifestyle. Programs focus on strength, conditioning, mobility, and overall performance while progressing safely over time.'],
+    ['heart', 'Hands-On Coaching and Real-Time Feedback', 'Each session includes direct instruction and technique correction to ensure movements are performed safely and effectively. This approach maximizes results while reducing injury risk.'],
+    ['bar-chart', 'Ideal for All Experience Levels', 'Whether you’re new to fitness or an experienced lifter, training adapts as progress is made to ensure continued improvement and confidence.'],
+  ] },
+  { id: 'partner', title: 'Partner Training', cta: 'Schedule a Free Partner Consultation', items: [
+    ['users', 'Train Together, Progress Together', 'Partner training allows two individuals to train together while still receiving personalized guidance. It’s ideal for friends, couples, or family members who want added motivation and accountability.'],
+    ['clipboard', 'Individualized Programming Within Shared Sessions', 'Although sessions are shared, workouts are adjusted to suit each participant’s fitness level and goals so both individuals continue progressing.'],
+    ['receipt', 'A Cost-Effective Coaching Option', 'Partner training offers professional instruction while allowing participants to share the experience and reduce overall cost per session.'],
+  ] },
+  { id: 'small-group', title: 'Small Group Training', cta: 'Schedule a Free Group Consultation', items: [
+    ['users', 'Supportive and Motivating Atmosphere', 'Training alongside others builds accountability and consistency. Group sizes remain small to ensure quality coaching and attention.'],
+    ['zap', 'Structured, High-Energy Workouts', 'Small group training blends expert coaching with the energy of a group environment. Sessions focus on functional strength, conditioning, and full-body movement.'],
+    ['message', 'Consistency Without Losing Coaching Quality', 'This option is ideal for individuals who enjoy a social setting while still benefiting from structured programming.'],
+  ] },
+];
+
+const philosophy: Item[] = [
+  ['dumbbell', 'Strength, Conditioning, and Functional Movement', 'Programs emphasize compound movements and functional patterns that translate to everyday life and long-term health.'],
+  ['chart', 'Progressive Training Without Burnout', 'Workouts are designed to challenge clients while prioritizing recovery, sustainability, and consistency.'],
+  ['shield', 'Focus on Movement Quality and Injury Prevention', 'Proper technique and controlled progression help improve efficiency and reduce injury risk.'],
+];
+
+const audience: [string, string][] = [
+  ['Busy Professionals', 'Programs are structured to deliver results efficiently without requiring excessive time commitments.'],
+  ['Clients Seeking Accountability and Structure', 'Consistent coaching and scheduled sessions help clients stay committed even when motivation dips.'],
+  ['Individuals Ready to Invest in Their Health', 'From improving strength to increasing energy and confidence, NJB Training supports long-term lifestyle change.'],
+  ['Active Retirees Focused on Strength and Mobility', 'Training emphasizes balance, joint health, and functional strength to improve daily movement, reduce injury risk, and maintain confidence in an active lifestyle.'],
+];
+
+const steps: Item[] = [
+  ['message', 'Start With a Consultation', 'New clients begin with a consultation to discuss goals, experience level, and availability.'],
+  ['sliders', 'Choose the Option That Fits Your Lifestyle', 'One-on-one, partner, or small group training options allow flexibility without sacrificing coaching quality.'],
+  ['dumbbell', 'Build Strength and Consistency Over Time', 'With professional guidance and customized programming, clients can confidently work toward lasting results.'],
+];
+---
+<Base {...seo.services}>
+  <PageHero
+    title="Personal Training Services in Mount Pleasant, SC"
+    intro="One-on-one, partner and small group training, built around you and coached in person by Nick Baldwin."
+    image="gymHero1"
+    buttons={[{ label: 'Schedule a Free Consultation', href: '/book-online/' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      {offerings.map((o) => (
+        <div class="service" id={o.id}>
+          <div class="section-head" data-reveal><h2>{o.title}</h2></div>
+          <div class="grid grid--3">
+            {o.items.map(([icon, h, text]) => <Card icon={icon} title={h} text={text} />)}
+          </div>
+          <div class="actions"><Button href="/book-online/">{o.cta}</Button></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--dark philosophy" id="philosophy">
+    <Img name="bgHero" size="full" alt="" class="philosophy__bg" sizes="100vw" background />
+    <div class="container">
+      <div class="section-head" data-reveal><h2>Training Philosophy &amp; Approach</h2></div>
+      <div class="grid grid--3">
+        {philosophy.map(([icon, h, text]) => <Card icon={icon} title={h} text={text} />)}
+      </div>
+      <div class="actions actions--center"><Button href="/about/" variant="ghost">Learn About Nick</Button></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--reverse">
+      <div data-reveal>
+        <div class="section-head section-head--left"><h2>Who These Training Services Are For</h2></div>
+        <ul class="audience">
+          {audience.map(([h, text]) => (
+            <li><Icon name="check" /><div><h3>{h}</h3><p>{text}</p></div></li>
+          ))}
+        </ul>
+        <div class="actions"><Button href="/contact/">Talk With a Trainer About Your Goals</Button></div>
+      </div>
+      <div class="split__img split__img--tall" data-reveal>
+        <Img name="focusedWorkout" size="large" sizes="(min-width: 900px) 440px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head" data-reveal><h2>Getting Started with NJB Training</h2></div>
+      <div class="grid grid--3 steps">
+        {steps.map(([icon, h, text]) => <Card icon={icon} title={h} text={text} class="step" />)}
+      </div>
+      <div class="actions actions--center"><Button href="/book-online/">Schedule Your Free Consultation</Button></div>
+    </div>
+  </section>
+</Base>
