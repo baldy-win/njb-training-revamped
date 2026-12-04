@@ -60,7 +60,9 @@ components that use it.
 
 The site is a static-assets-only Cloudflare Worker, set up in `wrangler.jsonc`:
 files come from `dist/`, missing pages get `404.html`, and `/services` redirects
-to `/services/`. `public/_headers` sets the cache rules.
+to `/services/`. `public/_headers` sets the cache rules, and `public/_redirects`
+sends old WordPress URLs (sitemaps, feeds, author pages, `/home-2-0/`) to their
+new home.
 
 Workers Builds, connected to this GitHub repo, deploys on every push:
 

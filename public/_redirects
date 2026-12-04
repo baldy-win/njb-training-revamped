@@ -1,0 +1,28 @@
+# Old WordPress URLs, sent to their new home with a permanent (301) redirect.
+# Taken from what njbtraining.com answered before the switch (Dec 2026).
+# Format: <from> <to> <status>. A trailing * matches anything under that path.
+
+# Sitemaps: WordPress's own, plus Yoast's names in case Search Console has them.
+/wp-sitemap.xml                 /sitemap-index.xml  301
+/wp-sitemap-posts-page-1.xml    /sitemap-index.xml  301
+/wp-sitemap-users-1.xml         /sitemap-index.xml  301
+/sitemap_index.xml              /sitemap-index.xml  301
+/sitemap.xml                    /sitemap-index.xml  301
+/page-sitemap.xml               /sitemap-index.xml  301
+
+# The home page's old slugs.
+/home-2-0/                      /                   301
+/home/                          /                   301
+
+# RSS feeds (the site never had posts).
+/feed                           /                   301
+/feed/*                         /                   301
+/comments/feed                  /                   301
+/comments/feed/*                /                   301
+
+# Author and category archives.
+/author/*                       /about/             301
+/category/*                     /                   301
+
+# The share image, which social sites may have cached under its old address.
+/wp-content/uploads/2026/02/njb-training-share-hero-og.jpg  /og-image.jpg  301
