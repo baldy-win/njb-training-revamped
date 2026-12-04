@@ -49,6 +49,7 @@ const largest = widths[widths.length - 1];
   class={className}
   style={style}
   loading={eager ? 'eager' : 'lazy'}
-  fetchpriority={eager ? 'high' : undefined}
+  // Backgrounds load early but don't jump ahead of the fonts and foreground images.
+  fetchpriority={eager && !background ? 'high' : undefined}
   decoding="async"
 />

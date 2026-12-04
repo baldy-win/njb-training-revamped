@@ -1,0 +1,5 @@
+# Cloudflare Pages response headers.
+# Everything in /_astro/ (images, fonts) has a content hash in its file name, so a
+# changed file gets a new name and these can be cached for good.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

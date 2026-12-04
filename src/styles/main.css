@@ -14,8 +14,9 @@
   --white: #FFFFFF;
   --star: #FFC83D;
 
-  --font-head: "Montserrat", system-ui, sans-serif;
-  --font-body: "Roboto", system-ui, sans-serif;
+  /* Self-hosted; see `fonts` in astro.config.mjs. */
+  --font-head: var(--font-montserrat);
+  --font-body: var(--font-roboto);
 
   --radius: 16px;
   --radius-sm: 10px;

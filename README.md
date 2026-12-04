@@ -31,9 +31,21 @@ database.
 | `src/lib/schema.ts` | LocalBusiness structured data, previously added through Yoast |
 | `src/scripts/site.ts` | All browser-side behaviour: mobile menu, header on scroll, fade-ins, high-contrast toggle |
 | `src/styles/main.css` | Site styles, carried over from the WordPress theme |
-| `public/` | Files copied as-is: favicon, share image, `robots.txt` |
+| `public/` | Files copied as-is: favicon, share image, `robots.txt`, `_headers` |
 
-Images in `src/assets/images` are resized and converted to WebP at build time.
+## Performance
+
+- **Images** in `src/assets/images` are resized at build time and served as AVIF,
+  with WebP as a fallback. `src/components/Img.astro` sets the widths and quality.
+- **Fonts** (Montserrat and Roboto) are downloaded from Google Fonts at build
+  time and served from our own domain, so visitors' browsers never contact
+  Google for them. They're set up under `fonts` in `astro.config.mjs` and
+  preloaded in `Base.astro`. The build needs internet access to fetch them.
+- **CSS** is written into each page instead of loaded as a separate file, so
+  nothing blocks the first paint.
+- **Caching:** `public/_headers` tells Cloudflare Pages to cache everything in
+  `/_astro/` for a year. Those files have a hash in their names, so a changed
+  file always gets a new URL.
 
 ## JavaScript
 
