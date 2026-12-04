@@ -15,7 +15,9 @@ database.
 | `npm install` | Install dependencies (Node 22 or newer) |
 | `npm run dev` | Dev server with live reload at http://localhost:4321 |
 | `npm run build` | Build the site into `dist/` |
-| `npm run preview` | Serve the built `dist/` locally |
+| `npm run preview` | Build, then serve `dist/` the way Cloudflare will (via `wrangler dev`) at http://localhost:8787 |
+| `npm run deploy` | Production build and deploy to Cloudflare (Workers Builds runs this for `main`) |
+| `npm run deploy:preview` | Non-production build, uploaded as a preview version with its own URL |
 | `npm run check` | Type-check `.astro`, `.ts` and `.tsx` files |
 
 ## Where things live
@@ -54,11 +56,24 @@ Astro inlines into each page. There's no front-end framework. If a future featur
 needs one, Astro can add React (`npx astro add react`) and ship it only to the
 components that use it.
 
-## Production vs. previews
+## Hosting (Cloudflare Workers)
 
-Builds are non-production unless `SITE_ENV=production` is set. Non-production
-builds tell search engines not to index the site and leave out Google Tag Manager.
-Set `SITE_ENV=production` only for the production deploy of `main`.
+The site is a static-assets-only Cloudflare Worker, set up in `wrangler.jsonc`:
+files come from `dist/`, missing pages get `404.html`, and `/services` redirects
+to `/services/`. `public/_headers` sets the cache rules.
+
+Workers Builds, connected to this GitHub repo, deploys on every push:
+
+| Setting | Value |
+| --- | --- |
+| Build command | *(leave empty)* |
+| Deploy command | `npm run deploy` |
+| Non-production branch deploy command | `npm run deploy:preview` |
+| Production branch | `main` |
+
+Only `npm run deploy` sets `SITE_ENV=production`. Every other build tells search
+engines not to index the site and leaves out Google Tag Manager, so preview URLs
+never show up in Google or in analytics.
 
 ## Branches
 

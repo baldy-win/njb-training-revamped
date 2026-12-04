@@ -1,0 +1,15 @@
+// Cloudflare Workers: serves the built site in dist/ as static files. No server code.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "njb-training",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Missing pages get dist/404.html with a 404 status.
+    "not_found_handling": "404-page",
+    // /services serves /services/index.html and redirects to /services/.
+    "html_handling": "auto-trailing-slash"
+  },
+  // Each preview build (non-production branches) gets its own URL.
+  "preview_urls": true
+}
