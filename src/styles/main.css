@@ -44,6 +44,8 @@ body {
   text-rendering: optimizeLegibility;
 }
 img, svg, iframe { display: block; max-width: 100%; }
+/* <picture> wraps each <img> for AVIF/WebP; let the <img> lay out as if it were alone. */
+picture { display: contents; }
 img { height: auto; }
 a { color: var(--red); text-decoration: none; }
 a:hover { color: var(--red-dark); }

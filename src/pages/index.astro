@@ -41,7 +41,7 @@ const why: [IconName, string, string][] = [
 ---
 <Base {...seo.home} ogType="website">
   <section class="hero" id="home">
-    <Img name="homepageHero" size="full" alt="" class="hero__bg" sizes="100vw" eager />
+    <Img name="homepageHero" size="full" alt="" class="hero__bg" sizes="100vw" background eager />
     <div class="container hero__inner">
       <div class="hero__content">
         <p class="hero__eyebrow">Nick Baldwin</p>
@@ -128,7 +128,7 @@ const why: [IconName, string, string][] = [
   </section>
 
   <section class="section partners">
-    <Img name="gymHero" size="full" alt="" class="partners__bg" sizes="100vw" />
+    <Img name="gymHero" size="full" alt="" class="partners__bg" sizes="100vw" background />
     <div class="container">
       <div class="section-head" data-reveal>
         <h2>Where and How We Train</h2>
@@ -136,7 +136,7 @@ const why: [IconName, string, string][] = [
       </div>
       <ul class="logos" data-reveal>
         {partners.map((p) => (
-          <li class={p.class}><a href={p.url} target="_blank" rel="noopener"><Img name={p.image} size="medium" alt={p.name} /></a></li>
+          <li class={p.class}><a href={p.url} target="_blank" rel="noopener"><Img name={p.image} widths={[120, 240, 360]} sizes="120px" alt={p.name} /></a></li>
         ))}
       </ul>
     </div>

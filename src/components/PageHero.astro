@@ -16,7 +16,7 @@ interface Props {
 const { title, intro, image, buttons = [] } = Astro.props;
 ---
 <section class="page-hero">
-  <Img name={image} size="full" alt="" class="page-hero__bg" sizes="100vw" eager />
+  <Img name={image} size="full" alt="" class="page-hero__bg" sizes="100vw" background eager />
   <div class="container">
     <h1>{title}</h1>
     {intro && <p>{intro}</p>}

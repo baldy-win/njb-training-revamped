@@ -1,42 +1,54 @@
 ---
 /**
  * Responsive image from src/data/images.ts. Astro resizes it at build time and
- * writes a srcset; the size presets match the WordPress ones the theme used.
+ * serves AVIF, with WebP for browsers that can't show AVIF.
+ *
+ * `size` picks a set of widths for the srcset; pass `widths` to set them
+ * exactly (logos, which show small). Widths larger than the original are dropped.
+ * `background` is for full-bleed photos under a dark overlay or text: they're
+ * compressed harder, since the detail doesn't show.
+ *
+ * Keep `sizes` close to the width the image is actually shown at, so the browser
+ * picks the smallest file that's sharp enough.
  */
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { images, type ImageKey } from '../data/images';
 
 const presets = {
   medium: [300, 600],
-  medium_large: [400, 768, 1200],
-  large: [480, 768, 1024, 1600],
-  // Capped at 1920: the 2400px hero originals come out larger as WebP than the JPEG.
-  full: [768, 1280, 1920],
+  medium_large: [400, 600, 800],
+  large: [480, 768, 1024],
+  full: [640, 960, 1280, 1600, 1920],
 };
 
 interface Props {
   name: ImageKey;
   size?: keyof typeof presets;
+  widths?: number[];
   alt?: string;
   sizes?: string;
   class?: string;
   style?: string;
   eager?: boolean;
+  background?: boolean;
 }
-const { name, size = 'large', alt, sizes, class: className, style, eager = false } = Astro.props;
+const { name, size = 'large', widths: exact, alt, sizes, class: className, style, eager = false, background = false } = Astro.props;
 const img = images[name];
-const widths = presets[size].filter((w) => w <= img.src.width);
-if (!widths.length || (size !== 'full' && widths[widths.length - 1] < img.src.width)) widths.push(img.src.width);
+let widths = (exact ?? presets[size]).filter((w) => w <= img.src.width);
+if (!widths.length) widths = [img.src.width];
+const largest = widths[widths.length - 1];
 ---
-<Image
+<Picture
   src={img.src}
+  formats={['avif', 'webp']}
+  fallbackFormat="webp"
+  quality={background ? 40 : 50}
   alt={alt ?? img.alt}
   widths={widths}
-  sizes={sizes ?? `(max-width: ${widths[widths.length - 1]}px) 100vw, ${widths[widths.length - 1]}px`}
+  sizes={sizes ?? `(max-width: ${largest}px) 100vw, ${largest}px`}
   class={className}
   style={style}
   loading={eager ? 'eager' : 'lazy'}
   fetchpriority={eager ? 'high' : undefined}
   decoding="async"
-  quality={70}
 />

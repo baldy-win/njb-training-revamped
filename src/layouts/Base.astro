@@ -85,7 +85,7 @@ const year = new Date().getFullYear();
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="site-header__logo" href="/" aria-label="NJB Training home">
-      <Img name="logo" size="medium_large" alt="NJB Training" class="site-header__logo-img" eager />
+      <Img name="logo" widths={[250, 500, 750]} sizes="250px" alt="NJB Training" class="site-header__logo-img" eager />
     </a>
 
     <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -118,7 +118,7 @@ const year = new Date().getFullYear();
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
       <a href="/" aria-label="NJB Training home">
-        <Img name="logo" size="medium_large" alt="NJB Training" class="site-footer__logo" />
+        <Img name="logo" widths={[300, 600, 900]} sizes="300px" alt="NJB Training" class="site-footer__logo" />
       </a>
       <address>
         <a href={mapsUrl} target="_blank" rel="noopener">{addressLines[0]}<br>{addressLines[1]}</a>
